@@ -1,0 +1,376 @@
+{
+ "actualizado": "2026-12-17",
+ "como_se_usa": "Acá van solo las fechas que se ANUNCIAN cada año (feriados oficiales de China, confirmaciones de la Cámara de Comercio, CACE, ANEP, etc.). Las que siguen una regla (Día de la Madre, Black Friday, Carnaval, Turismo...) las calcula la página sola. Si un id coincide con una fecha calculada (por ejemplo madUY-2028), lo de acá la reemplaza. est: true = fecha estimada (se muestra en cursiva).",
+ "fechas": [
+  {
+   "id": "cny-2026",
+   "l": "cn",
+   "n": "Año Nuevo Chino",
+   "s": "2026-02-15",
+   "e": "2026-02-23",
+   "pre": "2025-12-25",
+   "post": "2026-03-10",
+   "cl": [
+    "2026-02-08",
+    "2026-03-03"
+   ],
+   "big": true,
+   "q": "Año Nuevo Chino 2026 (el 17 de febrero): nueve días de feriado oficial, del 15 al 23 de febrero.",
+   "t": "Ya pasó: sirve como referencia de cuánto frena la producción."
+  },
+  {
+   "id": "qm-2026",
+   "l": "cn",
+   "n": "Qingming",
+   "s": "2026-04-04",
+   "e": "2026-04-06",
+   "cl": [
+    "2026-04-04",
+    "2026-04-06"
+   ],
+   "q": "Tres días de feriado (4 al 6 de abril de 2026). Impacto menor.",
+   "t": "Ya pasó."
+  },
+  {
+   "id": "may-2026",
+   "l": "cn",
+   "n": "Día del Trabajo",
+   "s": "2026-05-01",
+   "e": "2026-05-05",
+   "pre": "2026-04-20",
+   "cl": [
+    "2026-05-01",
+    "2026-05-05"
+   ],
+   "q": "Cinco días de feriado, del 1 al 5 de mayo de 2026.",
+   "t": "Ya pasó."
+  },
+  {
+   "id": "db-2026",
+   "l": "cn",
+   "n": "Dragon Boat",
+   "s": "2026-06-19",
+   "e": "2026-06-21",
+   "cl": [
+    "2026-06-19",
+    "2026-06-21"
+   ],
+   "q": "Tres días de feriado, del 19 al 21 de junio de 2026. Impacto menor.",
+   "t": "Ya pasó."
+  },
+  {
+   "id": "satur-2026",
+   "l": "log",
+   "n": "Fletes caros antes del Año Nuevo Chino",
+   "s": "2025-12-20",
+   "e": "2026-02-13",
+   "q": "Apuro por sacar mercadería antes del cierre de febrero de 2026.",
+   "t": "Ya pasó."
+  },
+  {
+   "id": "hot-2026",
+   "s": "2026-05-11",
+   "e": "2026-05-13",
+   "est": false,
+   "q": "Hot Sale 2026: del lunes 11 al miércoles 13 de mayo, organizado por la Cámara Argentina de Comercio Electrónico."
+  },
+  {
+   "id": "cyb-2026",
+   "s": "2026-11-02",
+   "e": "2026-11-04",
+   "est": false,
+   "q": "CyberMonday 2026: del lunes 2 al miércoles 4 de noviembre (CACE)."
+  },
+  {
+   "id": "madUY-2026",
+   "est": false,
+   "q": "Día de la Madre 2026 en Uruguay: domingo 10 de mayo, confirmado por la Cámara de Comercio y Servicios."
+  },
+  {
+   "id": "padUY-2026",
+   "est": false,
+   "q": "Día del Padre 2026 en Uruguay: domingo 12 de julio."
+  },
+  {
+   "id": "ninUY-2026",
+   "est": false,
+   "q": "Día de la Niñez 2026 en Uruguay: domingo 16 de agosto."
+  },
+  {
+   "id": "can1-2026",
+   "est": false,
+   "q": "Feria de Cantón de primavera 2026 (139.ª), del 15 de abril al 5 de mayo, en Guangzhou."
+  },
+  {
+   "id": "clasUY-2026",
+   "e": "2026-03-02",
+   "est": false,
+   "q": "Clases 2026 en Uruguay: Inicial y Primaria arrancaron el lunes 2 de marzo (ANEP)."
+  },
+  {
+   "id": "clasAR-2026",
+   "e": "2026-03-02",
+   "est": false,
+   "q": "Clases 2026 en Argentina: la mayoría de las provincias arrancó el 2 de marzo; la Ciudad de Buenos Aires, el 25 de febrero."
+  },
+  {
+   "id": "ma-2026",
+   "l": "cn",
+   "n": "Medio Otoño",
+   "s": "2026-09-25",
+   "e": "2026-09-27",
+   "cl": [
+    "2026-09-25",
+    "2026-09-27"
+   ],
+   "q": "Tres días de feriado en 2026 (25 al 27 de setiembre), justo antes de la Golden Week.",
+   "t": "Ya pasó: sirve para ver qué frenó la producción de fin de año."
+  },
+  {
+   "id": "gw-2026",
+   "l": "cn",
+   "n": "Golden Week",
+   "s": "2026-10-01",
+   "e": "2026-10-07",
+   "pre": "2026-09-10",
+   "post": "2026-10-12",
+   "cl": [
+    "2026-10-01",
+    "2026-10-08"
+   ],
+   "big": true,
+   "q": "Día Nacional 2026: siete días de feriado (1 al 7 de octubre). Lo que no se embarcó antes, llegó justo o tarde para Navidad.",
+   "t": "Ya pasó: si algo de Navidad está demorado, probablemente viene de acá."
+  },
+  {
+   "id": "can2-2026",
+   "est": false,
+   "q": "Edición de otoño 2026, del 15 de octubre al 4 de noviembre, en Guangzhou."
+  },
+  {
+   "id": "cny-2027",
+   "l": "cn",
+   "n": "Año Nuevo Chino",
+   "s": "2027-02-05",
+   "e": "2027-02-13",
+   "pre": "2026-12-15",
+   "post": "2027-03-05",
+   "cl": [
+    "2027-01-28",
+    "2027-02-21"
+   ],
+   "big": true,
+   "q": "Feriado oficial del 5 al 13 de febrero (el Año Nuevo es el 6). Es el parón más largo del año: muchas fábricas dejan de tomar producción semanas antes, los trabajadores viajan a sus provincias y la vuelta es lenta, a veces hasta después del Festival de los Faroles (20 de febrero). Se trabaja el domingo 31 de enero y el 14 de febrero para compensar.",
+   "t": "Si no confirmaste antes de mediados de enero, planificá para producir en marzo. Pedí la fecha de embarque por escrito y no pagues saldo antes de ver la mercadería lista."
+  },
+  {
+   "id": "qm-2027",
+   "l": "cn",
+   "n": "Qingming",
+   "s": "2027-04-03",
+   "e": "2027-04-05",
+   "cl": [
+    "2027-04-03",
+    "2027-04-05"
+   ],
+   "q": "Tres días de feriado (3 al 5 de abril). Impacto menor: algún día más de demora en respuestas y producción.",
+   "t": "Sumale un par de días al plazo si te toca en el medio."
+  },
+  {
+   "id": "may-2027",
+   "l": "cn",
+   "n": "Día del Trabajo",
+   "s": "2027-05-01",
+   "e": "2027-05-05",
+   "pre": "2027-04-20",
+   "cl": [
+    "2027-05-01",
+    "2027-05-05"
+   ],
+   "q": "Cinco días de feriado (1 al 5 de mayo); el sábado 8 se trabaja para compensar. Las fábricas aprietan antes para embarcar.",
+   "t": "Si necesitás embarcar en mayo, cerrá el pedido a principios de abril."
+  },
+  {
+   "id": "db-2027",
+   "l": "cn",
+   "n": "Dragon Boat",
+   "s": "2027-06-09",
+   "e": "2027-06-09",
+   "cl": [
+    "2027-06-09",
+    "2027-06-09"
+   ],
+   "q": "Un solo día de feriado en 2027. Impacto menor.",
+   "t": "Nada especial."
+  },
+  {
+   "id": "ma-2027",
+   "l": "cn",
+   "n": "Medio Otoño",
+   "s": "2027-09-15",
+   "e": "2027-09-15",
+   "cl": [
+    "2027-09-15",
+    "2027-09-15"
+   ],
+   "q": "Un solo día de feriado en 2027, pero cae en pleno apuro antes de la Golden Week.",
+   "t": "Si tenés producción en setiembre, seguila de cerca."
+  },
+  {
+   "id": "gw-2027",
+   "l": "cn",
+   "n": "Golden Week",
+   "s": "2027-10-01",
+   "e": "2027-10-07",
+   "pre": "2027-09-10",
+   "post": "2027-10-12",
+   "cl": [
+    "2027-10-01",
+    "2027-10-08"
+   ],
+   "big": true,
+   "q": "Día Nacional: siete días de feriado (1 al 7 de octubre). Antes, todos quieren producir y embarcar: más presión en fábricas y logística. Se trabaja el domingo 26 de setiembre y el sábado 9 de octubre para compensar.",
+   "t": "Para vender en Black Friday o Navidad, lo ideal es que tu mercadería esté embarcada antes de la Golden Week. Reservá el espacio en el barco con 3 o 4 semanas de anticipación."
+  },
+  {
+   "id": "satur-2027",
+   "l": "log",
+   "n": "Fletes caros antes del Año Nuevo Chino",
+   "s": "2026-12-10",
+   "e": "2027-02-04",
+   "q": "Todos quieren sacar su mercadería antes del cierre: menos espacio en barcos y aviones, fletes más caros y consolidados que se llenan rápido.",
+   "t": "Reservá espacio con tu agente de carga con tiempo y pedí cotizaciones con fecha de validez."
+  },
+  {
+   "id": "can1-2027",
+   "est": false,
+   "q": "141.ª edición, en Guangzhou, en tres fases: 15 al 19 de abril, 23 al 27 de abril y 1 al 5 de mayo de 2027. Muchos vendedores están en la feria y responden más lento."
+  },
+  {
+   "id": "clasUY-2027",
+   "e": "2027-03-01",
+   "est": false,
+   "q": "Según el calendario de ANEP, Inicial y Primaria arrancan el lunes 1 de marzo de 2027. La temporada de útiles, mochilas y túnicas va de mediados de febrero a esa fecha."
+  },
+  {
+   "id": "clasAR-2027",
+   "e": "2027-03-01",
+   "est": false,
+   "q": "La mayoría de las jurisdicciones, incluida la Ciudad de Buenos Aires, empieza el lunes 1 de marzo de 2027. La temporada de útiles y mochilas va de mediados de febrero a esa fecha."
+  },
+  {
+   "id": "cny-2028",
+   "l": "cn",
+   "n": "Año Nuevo Chino",
+   "s": "2028-01-25",
+   "e": "2028-02-01",
+   "pre": "2027-12-01",
+   "post": "2028-02-20",
+   "cl": [
+    "2028-01-18",
+    "2028-02-10"
+   ],
+   "big": true,
+   "est": true,
+   "q": "El Año Nuevo Chino 2028 es el miércoles 26 de enero, casi dos semanas antes que en 2027, así que el apuro arranca antes. Se esperan unos 8 días libres (25 de enero al 1 de febrero); los oficiales se publican en noviembre de 2027.",
+   "t": "Para vender en el verano 2028 o en la vuelta a clases, cerrá producción en noviembre de 2027."
+  },
+  {
+   "id": "qm-2028",
+   "l": "cn",
+   "n": "Qingming",
+   "s": "2028-04-02",
+   "e": "2028-04-04",
+   "cl": [
+    "2028-04-02",
+    "2028-04-04"
+   ],
+   "est": true,
+   "q": "Qingming cae el martes 4 de abril de 2028; se esperan 3 días libres (2 al 4). Impacto menor.",
+   "t": "Sumale un par de días al plazo si te toca en el medio."
+  },
+  {
+   "id": "may-2028",
+   "l": "cn",
+   "n": "Día del Trabajo",
+   "s": "2028-05-01",
+   "e": "2028-05-05",
+   "pre": "2028-04-20",
+   "cl": [
+    "2028-05-01",
+    "2028-05-05"
+   ],
+   "est": true,
+   "q": "Se esperan cinco días libres, del 1 al 5 de mayo. Las fábricas aprietan antes para embarcar.",
+   "t": "Si necesitás embarcar en mayo, cerrá el pedido a principios de abril."
+  },
+  {
+   "id": "db-2028",
+   "l": "cn",
+   "n": "Dragon Boat",
+   "s": "2028-05-27",
+   "e": "2028-05-29",
+   "cl": [
+    "2028-05-27",
+    "2028-05-29"
+   ],
+   "est": true,
+   "q": "Dragon Boat cae el domingo 28 de mayo de 2028; se esperan 3 días libres (27 al 29). Queda pegado al Día del Trabajo.",
+   "t": "Mayo 2028 tiene dos frenos seguidos: planificalo junto."
+  },
+  {
+   "id": "gw-2028",
+   "l": "cn",
+   "n": "Golden Week + Medio Otoño",
+   "s": "2028-10-01",
+   "e": "2028-10-08",
+   "pre": "2028-09-10",
+   "post": "2028-10-13",
+   "cl": [
+    "2028-10-01",
+    "2028-10-09"
+   ],
+   "big": true,
+   "est": true,
+   "q": "En 2028 el Medio Otoño (martes 3 de octubre) cae dentro del Día Nacional, así que se espera un solo bloque de 8 días libres, del 1 al 8 de octubre.",
+   "t": "Para vender en Black Friday o Navidad, embarcá antes de mediados de setiembre."
+  },
+  {
+   "id": "satur-2028",
+   "l": "log",
+   "n": "Fletes caros antes del Año Nuevo Chino",
+   "s": "2027-11-25",
+   "e": "2028-01-24",
+   "est": true,
+   "q": "Con el Año Nuevo Chino el 26 de enero, el apuro por sacar mercadería arranca a fines de noviembre: menos espacio y fletes más caros.",
+   "t": "Reservá espacio con tu agente de carga en noviembre."
+  },
+  {
+   "id": "cny-2029",
+   "l": "cn",
+   "n": "Año Nuevo Chino 2029",
+   "s": "2029-02-12",
+   "e": "2029-02-20",
+   "pre": "2028-12-20",
+   "post": "2029-03-10",
+   "cl": [
+    "2029-02-05",
+    "2029-02-28"
+   ],
+   "big": true,
+   "est": true,
+   "q": "El Año Nuevo Chino 2029 es el martes 13 de febrero. Los días libres oficiales se publican a fines de 2028.",
+   "t": "Para vender en marzo 2029, cerrá producción a mediados de diciembre de 2028."
+  },
+  {
+   "id": "satur-2029",
+   "l": "log",
+   "n": "Fletes caros antes del Año Nuevo Chino",
+   "s": "2028-12-15",
+   "e": "2029-02-11",
+   "est": true,
+   "q": "Apuro por sacar mercadería antes del cierre de febrero de 2029.",
+   "t": "Reservá espacio con tiempo."
+  }
+ ]
+}
