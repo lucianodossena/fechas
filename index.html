@@ -113,9 +113,11 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 .lname i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .grid{position:absolute;inset:0;pointer-events:none}
 .grid div{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
-.bar{position:absolute;height:16px;border-radius:8px;cursor:pointer}
-.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--c);cursor:pointer;border:2px solid var(--bg)}
-.fair{background:none!important;border:2px dashed var(--c);height:16px}
+.bar{position:absolute;height:10px;margin-top:3px;border-radius:5px;cursor:pointer}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--c);cursor:pointer}
+.tlg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:var(--mute)}.tlg[hidden]{display:none}.tlg span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.tlg i{display:inline-block;height:8px;background:var(--mute);border-radius:4px}.tlg .d1{width:13px;height:13px;border-radius:50%}.tlg .d2{width:30px}.tlg .d3{width:30px;opacity:.45}
+.fr.xp>div:first-child{white-space:normal;grid-row:span 2}.fr.xp .hd1>div>*{overflow:visible;text-overflow:clip}.fr.xp h3{line-height:1.2}
+.fair{background:none!important;border:1.5px dashed var(--c);height:12px;margin-top:2px;box-sizing:border-box}
 .lb{position:absolute;border:0;padding:3px 12px 3px 8px;font-size:14.5px;font-weight:500;white-space:nowrap;border-radius:10px;color:var(--ink);z-index:3;background:transparent;display:flex;align-items:center;text-align:left;line-height:1.25}
 .lb b{display:block;font-weight:500}.lb small{display:block;font-size:12.5px;color:var(--mute);font-style:normal}
 .lb.sel small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
@@ -241,6 +243,7 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
    <div class="seg" id="vistaSeg" style="max-width:100%"><button data-v="linea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M7 12h13M4 18h8"/></svg><span class="fu">Línea de tiempo</span><span class="sh2">Línea</span></button><button data-v="anio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="17" y="4" width="4" height="5" rx="1"/><rect x="3" y="11" width="5" height="5" rx="1"/><rect x="10" y="11" width="5" height="5" rx="1"/><rect x="3" y="18" width="5" height="3" rx="1"/></svg><span class="fu">Mapa de calor</span><span class="sh2">Calor</span></button><button data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</button></div></div>
   <p class="hint" id="hint"></p>
   <div class="tlw" id="tlw"><button class="sb l" id="sbL" aria-label="Ver antes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sb r" id="sbR" aria-label="Ver después"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div></div>
+  <div class="tlg" id="tlg"><span><i class="d1"></i>Un día</span><span><i class="d2"></i>Varios días</span><span><i class="d3"></i>Más claro: fecha estimada, todavía sin anunciar</span></div>
   <div class="seg yrs" id="yrSeg" hidden></div>
   <div id="anio" hidden></div>
   <div id="cal" hidden><div class="cal" id="calG"></div>
@@ -280,6 +283,16 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 .steps div{position:relative;color:#fff;font-size:14px;font-weight:600;padding:0 10px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
 .steps .hz{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px)}
 .steps span{position:relative}
+.steps svg{position:relative;width:20px;height:20px;flex:none;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+.steps svg+span:not(:empty){margin-left:7px}.steps .ic1{padding:0;justify-content:center}
+@keyframes sGear{to{transform:rotate(360deg)}}@keyframes sBob{0%,100%{transform:translateY(1px) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+@keyframes sFly{0%,100%{transform:translate(0,1px) rotate(0)}50%{transform:translate(2px,-2px) rotate(-6deg)}}
+@keyframes sStamp{0%,55%,100%{transform:translateY(-2px)}70%{transform:translateY(2px) scaleY(.92)}}
+@keyframes sHop{0%,78%,100%{transform:translateY(0)}86%{transform:translateY(-3px)}}
+@keyframes sFlash{0%,82%,100%{opacity:1}88%{opacity:.25}}
+.a-gear{animation:sGear 7s linear infinite}.a-bob{animation:sBob 2.6s ease-in-out infinite}.a-fly{animation:sFly 2.8s ease-in-out infinite}
+.a-stamp{animation:sStamp 2s ease-in-out infinite}.a-hop{animation:sHop 2.4s ease-in-out infinite}.a-flash{animation:sFlash 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.steps svg{animation:none!important}}
 .stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
 .stops div{border-left:2px solid var(--line);padding-left:10px}
 .stops small{display:block;color:var(--mute);font-size:15px}
@@ -555,11 +568,11 @@ function drawTL(){
    const a=Math.min(bs,ls),b=Math.max(be,ls+lw)+16;
    let t=tracks.findIndex(x=>x<=a);if(t<0){t=tracks.length;tracks.push(0)}tracks[t]=b;
    const y=TOP+t*TR,c=L.c,sel=st.sel===e.id?' sel':'';
-   if(+e.S===+e.E&&!e.P){h+=`<span class="dot" data-id="${e.id}" style="--c:${c};left:${X(e.S)-8+PX/2}px;top:${y}px"></span>`}
+   if(+e.S===+e.E&&!e.P){h+=`<span class="dot" data-id="${e.id}" style="--c:${c};left:${X(e.S)-8+PX/2}px;top:${y}px${e.est?';opacity:.55':''}"></span>`}
    else{let bg=c;
     if(e.P||e.Q){const tot=be-bs,p1=(X(e.S)-bs)/tot*100,p2=(X(add(e.E,1))-bs)/tot*100;
      bg=`linear-gradient(90deg,color-mix(in srgb,${c} 8%,transparent) 0%,color-mix(in srgb,${c} 60%,transparent) ${p1}%,${c} ${p1}%,${c} ${p2}%,color-mix(in srgb,${c} 60%,transparent) ${p2}%,color-mix(in srgb,${c} 8%,transparent) 100%)`}
-    h+=`<span class="bar${e.fair?' fair':''}" data-id="${e.id}" style="--c:${c};left:${bs}px;width:${Math.max(be-bs,6)}px;top:${y}px;background:${bg}${e.est&&!e.fair&&!e.P?';opacity:.55':''}"></span>`}
+    h+=`<span class="bar${e.fair?' fair':''}" data-id="${e.id}" style="--c:${c};left:${bs}px;width:${Math.max(be-bs,36)}px;top:${y}px;background:${bg}${e.est&&!e.fair?';opacity:.55':''}"></span>`}
    h+=`<button class="lb${e.est?' est':''}${sel}" data-id="${e.id}" title="${desc(e.id)}" style="--c:${c};left:${ls}px;top:${y+21}px">${ico(e.id)}<span><b>${esc(e.n)}</b><small>${fsh(e.S,e.E)}${e.est?' · estimada':''}</small></span></button>`}
   const H=TOP+Math.max(tracks.length,1)*TR+4;
   lanes+=`<div class="lane" style="height:${H}px"><div class="grid">${gl}</div><div class="lname" style="--c:${L.c}"><i></i>${L.name}</div>${h}</div>`}
@@ -573,7 +586,7 @@ function selRange(e){
  if(e.v){const p=plan(e,st.medio);return{a:p.order,b:e.E,t:'Del pedido a la venta ('+(st.medio==='avion'?'avión':'barco')+'): '}}
  return{a:e.P||e.S,b:e.Q||e.E,t:e.P?'Período afectado, del apuro a la vuelta normal: ':'Duración: '}}
 const IUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',IDN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-function drawDet(){const e=byId[st.sel];$('det').hidden=!e;if(!e)return;const L=LANES.find(l=>l.id===e.l),x=!!st.fx;
+function drawDet(){const e=byId[st.sel];$('det').hidden=!e;if(!e)return;const L=LANES.find(l=>l.id===e.l),x=!!st.fx;$('det').classList.toggle('xp',x);
  const n=dd(HOY,e.S),past=e.E<HOY,on=HOY>=e.S&&HOY<=e.E;
  const cnt=past?'<div class="big">Ya pasó</div>':on?'<div class="big">Ahora</div>':`<div class="big">${n}</div><div class="when">${n===1?'día':'días'} para que empiece</div>`;
  const det=$('det');det.style.setProperty('--c',L.c);det.classList.add('fr');det.classList.toggle('ex',x);
@@ -591,6 +604,7 @@ function drawDet(){const e=byId[st.sel];$('det').hidden=!e;if(!e)return;const L=
  det.innerHTML=c1+c2+c3+`<div><button class="exb" id="exb" aria-expanded="${x}">${x?IUP+'Ver menos':IDN+'Ver más'}</button></div>`+ext}
 
 /* ---------- ¿Llego a tiempo? ---------- */
+let lastBW=0;if(window.ResizeObserver)new ResizeObserver(()=>{const w=$('steps').clientWidth;if(w&&Math.abs(w-lastBW)>4){lastBW=w;try{drawLlego()}catch(e){}}}).observe(document.getElementById('steps'));
 const ov=(a,b)=>CLOS.reduce((s,e)=>{const x=Math.max(+a,+e.CL[0]),y=Math.min(+b,+add(e.CL[1],1));return s+(y>x?dd(new Date(x),new Date(y)):0)},0);
 function plan(ev,medio){const c=st.cfg,air=medio==='avion';
  const tr=+(air?c.avion:c.barco)||0,ad=+(air?c.ada:c.adb)||0,mg=+c.margen||0,pr=+c.prod||0,ot=+c.otros||0;
@@ -622,8 +636,16 @@ function drawLlego(){
  const tot=p.pr+p.extra+p.tr+p.ad+p.ot+p.mg||1,pc=v=>v/tot*100;
  let hz='';
  for(const e of CLOS){const a=Math.max(+p.order,+e.CL[0]),b=Math.min(+p.ship,+add(e.CL[1],1));if(b>a){const l=dd(p.order,new Date(a))/(p.pr+p.extra)*100,w=dd(new Date(a),new Date(b))/(p.pr+p.extra)*100;hz+=`<i class="hz" style="left:${l}%;width:${w}%"></i>`}}
- const seg=(v,c,t,x='')=>v>0?`<div style="flex:${v} 1 0;background:${c}" title="${t}">${x}<span>${pc(v)>11?t:''}</span></div>`:'';
- $('steps').innerHTML=seg(p.pr+p.extra,'var(--cn)','Fábrica '+(p.pr+p.extra)+' d',hz)+seg(p.tr,'var(--log)',(air?'Avión ':'Barco ')+p.tr+' d')+seg(p.ad,'var(--ar)','Aduana '+p.ad)+seg(p.ot,'light-dark(#aab6c4,#5d6f84)','Otros '+p.ot)+seg(p.mg,'var(--mute)','Margen '+p.mg);
+ const SI={gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  bob:'<path d="M3 15h18l-2 4H5zM6 15v-4h4v4M10 15V9h4v6M14 15v-3h4v3"/>',
+  fly:'<path d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4.5l8 2.5z"/>',
+  stamp:'<path d="M9.5 9V5.5a2.5 2.5 0 0 1 5 0V9M5 9h14v4.5H5zM4 18h16"/>',
+  hop:'<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+  flash:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+ const BW=$('steps').clientWidth||800;
+ const seg=(v,c,t,x='',k='')=>{if(!(v>0))return'';const w=v/tot*BW,ic=k&&w>=24?`<svg class="a-${k}" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`:'',tx=w>=tw(t,'600 14px')-38+(ic?27:0)?t:'';
+  return`<div class="${ic&&!tx?'ic1':''}" style="flex:${v} 1 0;background:${c}" title="${t}">${x}${ic}<span>${tx}</span></div>`};
+ $('steps').innerHTML=seg(p.pr+p.extra,'var(--cn)','Fábrica '+(p.pr+p.extra)+' d',hz,'gear')+seg(p.tr,'var(--log)',(air?'Avión ':'Barco ')+p.tr+' d','',air?'fly':'bob')+seg(p.ad,'var(--ar)','Aduana '+p.ad+' d','','stamp')+seg(p.ot,'light-dark(#aab6c4,#5d6f84)','Otros '+p.ot+' d','','hop')+seg(p.mg,'var(--mute)','Margen '+p.mg+' d','','flash');
  $('lgOt').hidden=!(p.ot>0);
  $('stops').innerHTML=[['Pedís',p.order],['Embarca',p.ship],['Llega',p.arr],['En stock',p.stock],['Vendés',p.sell]].map(([t,d])=>`<div><small>${t}</small><b>${fs(d)}</b></div>`).join('')}
 
@@ -751,7 +773,7 @@ const ITX=['normal','algo de demora','apuro o vuelta lenta','apuro fuerte y flet
 let roY;
 function drawVista(){const v=st.vista||'linea',c=v==='cal',y=v==='anio';
  document.querySelectorAll('#vistaSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
- $('tlw').hidden=v!=='linea';$('cal').hidden=!c;$('anio').hidden=!y;$('yrSeg').hidden=v==='linea';
+ $('tlw').hidden=v!=='linea';$('tlg').hidden=v!=='linea';$('cal').hidden=!c;$('anio').hidden=!y;$('yrSeg').hidden=v==='linea';
  const YR=YRS.includes(+st.yr)?+st.yr:Y0;
  $('yrSeg').innerHTML=YRS.map(x=>`<button data-y="${x}" aria-pressed="${x===YR}">${x}</button>`).join('');
  $('hint').textContent=c?'Mes a mes. Tocá un día marcado para ver qué hacer.':y?'Cada cuadradito es un día: arriba qué tan difícil es importar, abajo cuánto se vende. Tocá un día para ver la fecha que lo explica.':'Vista detallada: fechas exactas, duración y semanas. Deslizá y tocá una fecha para ver qué hacer.';
