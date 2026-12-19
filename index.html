@@ -131,7 +131,7 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 .sb{position:absolute;top:1px;bottom:15px;width:30px;z-index:9;border:0;padding:0;color:var(--ink);background:transparent;display:none;place-items:center;pointer-events:none;transition:background .15s;cursor:pointer}
 .sb.l{left:1px;border-radius:15px 0 0 15px}.sb.r{right:1px;border-radius:0 15px 15px 0}
 .sb.on{display:grid;pointer-events:auto}
-.sb .dt{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid var(--line);color:var(--mute);opacity:.55;transition:opacity .15s,background .15s,border-color .15s}
+.sb .dt{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid color-mix(in srgb,var(--mute) 55%,var(--line));color:var(--mute);opacity:.7;transition:opacity .15s,background .15s,border-color .15s}
 .sb.on:hover,.sb.on:focus-visible,.tlw.rv .sb.on{background:color-mix(in srgb,var(--soft) 90%,transparent)}
 .sb.on:hover .dt,.sb.on:focus-visible .dt,.tlw.rv .sb.on .dt{opacity:1;background:transparent;border-color:transparent;color:var(--ink)}
 .sb:focus-visible{outline:2px solid var(--mis);outline-offset:-2px}
