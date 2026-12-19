@@ -128,12 +128,16 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 .sh p{margin:0;color:var(--mute);font-size:16px}
 .tl{border:1px solid var(--line);border-radius:16px;background:var(--bg);scroll-behavior:smooth}
 .tlw{position:relative}.tlw[hidden]{display:none}
-.sb{position:absolute;top:1px;bottom:15px;width:30px;z-index:9;border:0;padding:0;color:var(--ink);background:color-mix(in srgb,var(--soft) 90%,transparent);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s;cursor:pointer}
+.sb{position:absolute;top:1px;bottom:15px;width:30px;z-index:9;border:0;padding:0;color:var(--ink);background:transparent;display:none;place-items:start center;padding-top:72px;pointer-events:none;transition:background .15s;cursor:pointer}
 .sb.l{left:1px;border-radius:15px 0 0 15px}.sb.r{right:1px;border-radius:0 15px 15px 0}
-.sb.on{pointer-events:auto}.sb.on:hover,.sb.on:focus-visible{opacity:1}.sb:focus-visible{outline:2px solid var(--mis);outline-offset:-2px}
-.sb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb.on{display:grid;pointer-events:auto}
+.sb .dt{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid var(--line);color:var(--mute);opacity:.55;transition:opacity .15s,background .15s,border-color .15s}
+.sb.on:hover,.sb.on:focus-visible,.tlw.rv .sb.on{background:color-mix(in srgb,var(--soft) 90%,transparent)}
+.sb.on:hover .dt,.sb.on:focus-visible .dt,.tlw.rv .sb.on .dt{opacity:1;background:transparent;border-color:transparent;color:var(--ink)}
+.sb:focus-visible{outline:2px solid var(--mis);outline-offset:-2px}
+.sb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tlw .lname{padding-left:36px}
-@media(hover:none) and (pointer:coarse){.sb{display:none}.tlw .lname{padding-left:14px}}
+@media(hover:none) and (pointer:coarse){.tlw .sb,.tlw .sb.on{display:none}.tlw .lname{padding-left:14px}}
 .tlin{position:relative}
 .months{display:flex;height:52px;border-bottom:1px solid var(--line);position:relative}.dys{display:block;position:absolute;left:0;top:29px;height:22px;pointer-events:none}.dys i{position:absolute;top:0;height:22px;line-height:22px;text-align:center;font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.dys i.fin{opacity:.55}.dys i.hoy{color:var(--hoy);font-weight:700;opacity:1}:root{--fer:light-dark(#c4514e,#ec9a97)}
 .dg .dom:not(.cl):not(.zn) .n,.dg .fer:not(.cl):not(.zn) .n{color:var(--fer)}.dg .fer .n{font-weight:600}
@@ -286,7 +290,7 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
   <div class="sh"><h2>Lo que viene, de un vistazo</h2>
    <div class="vw"><div class="seg" id="vistaSeg" style="max-width:100%"><button data-v="linea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M7 12h13M4 18h8"/></svg><span class="fu">Línea de tiempo</span><span class="sh2">Línea</span></button><div class="zm" id="zm" role="group" aria-label="Zoom de la línea de tiempo"><button id="zOut" aria-label="Alejar la línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="zIn" aria-label="Acercar la línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button id="zH" class="zh" aria-label="Volver a la vista normal, en el día de hoy">Hoy</button></div><button data-v="anio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="17" y="4" width="4" height="5" rx="1"/><rect x="3" y="11" width="5" height="5" rx="1"/><rect x="10" y="11" width="5" height="5" rx="1"/><rect x="3" y="18" width="5" height="3" rx="1"/></svg><span class="fu">Mapa de calor</span><span class="sh2">Calor</span></button><button data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</button></div></div></div>
   <p class="hint" id="hint"></p>
-  <div class="tlw" id="tlw"><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div><button class="sb l" id="sbL" aria-label="Ver antes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sb r" id="sbR" aria-label="Ver después"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="tlw" id="tlw"><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div><button class="sb l" id="sbL" aria-label="Ver antes"><i class="dt"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></i></button><button class="sb r" id="sbR" aria-label="Ver después"><i class="dt"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i></button></div>
   <div class="tlg" id="tlg"><strong>Referencias:</strong><span><b><i class="d1"></i></b>Un día</span><span><b><i class="d2"></i></b>Varios días</span><span><b><i class="d3"></i></b>Más claro: estimada</span><span><b><i class="d4"></i></b>Degradé: antes y después</span><span><b><i class="d5"></i></b>Punteado: feria</span><span><b><i class="d8"></i></b>Rayado: temporada</span><span><b><i class="d7"></i></b>Naranja: fecha elegida</span></div>
   <div class="seg yrs" id="yrSeg" hidden></div>
   <div id="anio" hidden></div>
@@ -971,7 +975,7 @@ $('anio').addEventListener('click',e=>{const t=e.target.closest('[data-id]');st.
 $('anio').addEventListener('mouseover',e=>{const c=e.target.closest('.hmc i[data-d]');if(!c)return;const d=D(c.dataset.d),imp=c.closest('#hmI'),H=heatData(d.getFullYear()),x=H[dd(new Date(d.getFullYear(),0,1),d)];const ev=imp?x.ie:x.se;
  $('htip').textContent=`${fd(d,1)} · ${imp?'Importar: '+ITX[x.i]:'Vender: '+STX[x.s]}${ev?' · '+ev.n:''}`});
 {const tl=$('tl');const upd=()=>{$('sbL').classList.toggle('on',tl.scrollLeft>4);$('sbR').classList.toggle('on',tl.scrollLeft+tl.clientWidth<tl.scrollWidth-4)};
- $('sbL').addEventListener('click',()=>tl.scrollBy({left:-tl.clientWidth*.7,behavior:'smooth'}));$('sbR').addEventListener('click',()=>tl.scrollBy({left:tl.clientWidth*.7,behavior:'smooth'}));tl.addEventListener('scroll',upd,{passive:true});window.ResizeObserver&&new ResizeObserver(upd).observe(tl);addEventListener('resize',upd);setTimeout(upd,300)}
+ $('sbL').addEventListener('click',()=>tl.scrollBy({left:-tl.clientWidth*.7,behavior:'smooth'}));$('sbR').addEventListener('click',()=>tl.scrollBy({left:tl.clientWidth*.7,behavior:'smooth'}));tl.addEventListener('scroll',upd,{passive:true});window.ResizeObserver&&new ResizeObserver(upd).observe(tl);addEventListener('resize',upd);setTimeout(upd,300);setTimeout(()=>{const w=$('tlw');w.classList.add('rv');setTimeout(()=>w.classList.remove('rv'),2200)},800)}
 $('calG').addEventListener('click',e=>{const t=e.target.closest('[data-id]');st.sel=t?t.dataset.id:null;drawCal();drawDet();save();snap();if(t&&st.fx)$('det').scrollIntoView({behavior:'smooth',block:'nearest'})});
 let drag=null,noClick=false;
 $('tlin').addEventListener('pointerdown',e=>{if(drag)fin();const g=e.target.closest('.lname');if(!g||e.button>0)return;const ln=g.closest('.lane');drag={id:ln.dataset.lane,y0:e.clientY,el:ln,moved:false,to:null};try{g.setPointerCapture(e.pointerId)}catch(x){}});
