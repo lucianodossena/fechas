@@ -78,7 +78,7 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 #vistaSeg button{padding:0 22px}
 #vistaSeg .sh2{display:none}
 @media(max-width:600px){.seg button{padding:0 10px;font-size:14px}#vistaSeg{width:100%}#vistaSeg button{flex:1 1 0!important;padding:0 4px;font-size:14px}#vistaSeg svg{width:16px;height:16px;margin-right:4px}#vistaSeg .fu{display:none}#vistaSeg .sh2{display:inline}}
-.ll .seg button{flex:1 1 0!important;min-width:0;padding:0 8px;font-size:clamp(13px,1.2vw,15px)}.menu .seg{margin:0 6px 8px}.menu .seg button{flex:1 1 0!important;padding:0 6px;font-size:14px;min-height:36px}
+.ll .seg button{flex:1 1 0!important;min-width:0;padding:0 8px;font-size:clamp(13px,1.2vw,15px)}.menu .seg button:disabled{opacity:.4;cursor:default;pointer-events:none}.menu .seg{margin:0 6px 8px}.menu .seg button{flex:1 1 0!important;padding:0 6px;font-size:14px;min-height:36px}
 </style>
 <header class="band">
  <div class="wrap" style="position:relative">
@@ -125,9 +125,8 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 .sh p{margin:0;color:var(--mute);font-size:16px}
 .tl{border:1px solid var(--line);border-radius:16px;background:var(--bg);scroll-behavior:smooth}
 .tlw{position:relative}.tlw[hidden]{display:none}
-.sb{position:absolute;top:8px;z-index:9;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(10,25,45,.12);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.sbr{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.sb{width:40px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;opacity:.35;pointer-events:none;transition:opacity .2s}
 .sb.on{opacity:1;pointer-events:auto}.sb:hover{background:var(--soft)}
-.sb.l{left:10px}.sb.r{right:10px}
 .sb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tlin{position:relative}
 .months{display:flex;height:52px;border-bottom:1px solid var(--line);position:relative}.dys{display:block;position:absolute;left:0;top:29px;height:22px;pointer-events:none}.dys i{position:absolute;top:0;height:22px;line-height:22px;text-align:center;font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.dys i.fin{opacity:.55}.dys i.hoy{color:var(--hoy);font-weight:700;opacity:1}:root{--fer:light-dark(#c4514e,#ec9a97)}
@@ -281,7 +280,7 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
   <div class="sh"><h2>Lo que viene, de un vistazo</h2>
    <div class="vw"><div class="seg" id="vistaSeg" style="max-width:100%"><button data-v="linea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M7 12h13M4 18h8"/></svg><span class="fu">Línea de tiempo</span><span class="sh2">Línea</span></button><div class="zm" id="zm" role="group" aria-label="Zoom de la línea de tiempo"><button id="zOut" aria-label="Alejar la línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="zIn" aria-label="Acercar la línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button id="zH" class="zh" aria-label="Volver a la vista normal, en el día de hoy">Hoy</button></div><button data-v="anio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="17" y="4" width="4" height="5" rx="1"/><rect x="3" y="11" width="5" height="5" rx="1"/><rect x="10" y="11" width="5" height="5" rx="1"/><rect x="3" y="18" width="5" height="3" rx="1"/></svg><span class="fu">Mapa de calor</span><span class="sh2">Calor</span></button><button data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</button></div></div></div>
   <p class="hint" id="hint"></p>
-  <div class="tlw" id="tlw"><button class="sb l" id="sbL" aria-label="Ver antes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sb r" id="sbR" aria-label="Ver después"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div></div>
+  <div class="tlw" id="tlw"><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div><div class="sbr"><button class="sb l" id="sbL" aria-label="Ver antes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sb r" id="sbR" aria-label="Ver después"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="tlg" id="tlg"><strong>Referencias:</strong><span><b><i class="d1"></i></b>Un día</span><span><b><i class="d2"></i></b>Varios días</span><span><b><i class="d3"></i></b>Más claro: estimada</span><span><b><i class="d4"></i></b>Degradé: antes y después</span><span><b><i class="d5"></i></b>Punteado: feria</span><span><b><i class="d8"></i></b>Rayado: temporada</span><span><b><i class="d7"></i></b>Naranja: fecha elegida</span></div>
   <div class="seg yrs" id="yrSeg" hidden></div>
   <div id="anio" hidden></div>
@@ -524,7 +523,7 @@ html:has(.ov.on),html:has(.ov.on) body{overflow:hidden}html:has(.ov.on){scrollba
    <p class="abm">Fechas revisadas al <span id="abUpd"></span>.</p>
    <p class="abm">Implementado por Luciano Dossena y Claude (Anthropic). Herramienta de apoyo para planificar compras; confirmá siempre los plazos con tu proveedor y tu despachante.</p>
   </div>
-  <div class="rsb"><h4>Volver a empezar</h4><p>Borra tus rubros, fechas propias y correcciones, tus tiempos de importación y el modo claro u oscuro, y deja la herramienta como la primera vez.</p>
+  <div class="rsb"><h4>Volver a empezar</h4><p>Borra tus rubros, fechas propias y correcciones, tus tiempos de importación y el modo claro u oscuro, y deja la herramienta como la primera vez, sin ningún rubro elegido.</p>
    <button class="btn danger" id="rsBtn">Restablecer todo</button>
    <div class="crq" id="rsQ" hidden><p><b>¿Querés borrar todo?</b> Se pierde lo que armaste y no se puede deshacer. Si querés conservarlo, antes guardá un respaldo desde el menú.</p><div><button class="btn danger" id="rsSi">Sí, borrar</button><button class="btn sec" id="rsNo">Cancelar</button></div></div>
    <p class="rsm" id="rsM" role="status" aria-live="polite"></p></div>
@@ -722,7 +721,7 @@ function aplicarRubro(){st.rubro=rbSel();const RS=st.rubro,off=st.misOff||[],gen
   else if(e.v&&['uy','ar'].includes(e.l)){const k=baseK(e);if(gen.includes(k))pick.push([k,e])}}
  const grp={};for(const [k,e] of pick){const g=k+'|'+iso(e.S)+'|'+iso(e.E);(grp[g]=grp[g]||[]).push(e)}
  const mis=Object.values(grp).map(es=>{const e=es[0],both=es.length>1,lab=both?'UY y AR':e.l.toUpperCase();return{...e,id:e.id+'-m',l:'mis',pz:lab,n:e.n+(!both&&st.pais==='ambos'?' ('+lab+')':'')}});
- EV=EVALL.filter(e=>!e.rb).concat(mis);byId=Object.fromEntries(EV.map(e=>[e.id,e]));CLOS=EV.filter(e=>e.CL);
+ EV=EVALL.filter(e=>!e.rb).concat(mis);byId=Object.fromEntries(EV.map(e=>[e.id,e]));CLOS=EV.filter(e=>e.CL);if(!mis.length&&st.ver==='mis')st.ver='todo';
  LANES.find(l=>l.id==='mis').name='Mis fechas'+(rbNombre(true)?' · '+rbNombre(true):'');
  if(st.sel&&!byId[st.sel])st.sel=null;if(!byId[st.venta]||!visLanes().some(l=>l.id===byId[st.venta].l))st.venta=(EV.filter(e=>e.v&&e.S>HOY&&visLanes().some(l=>l.id===e.l)).sort((a,b)=>a.S-b.S)[0]||{}).id;
  $('rbName').textContent=rbNombre(true)||'Sin rubro'}
@@ -739,14 +738,15 @@ function armar(anunciadas){
 
 const DEF={prod:30,barco:45,adb:7,avion:8,ada:4,margen:10,otros:0};
 const KEY='anio-importador-v1';
-let st={mf:'barco',rubro:['mascotas'],misOff:[],misGen:[...MASC.sug],ver:'todo',sel:'cny-'+Y0,pais:'ambos',venta:'madUY-'+Y0,medio:'barco',vista:'linea',yr:Y0,ficha:'franja',cfg:{...DEF}};
+let st={mf:'barco',rubro:[],misOff:[],misGen:[],ver:'todo',sel:'cny-'+Y0,pais:'ambos',venta:'madUY-'+Y0,medio:'barco',vista:'linea',yr:Y0,ficha:'franja',cfg:{...DEF}};
 const ST0=JSON.stringify(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
 const $=i=>document.getElementById(i);
 const laneColor=id=>LANES.find(l=>l.id===id).c;
 const ordLanes=()=>{const o=st.ord||[],k=id=>{const i=o.indexOf(id);return i<0?50+LANES.findIndex(l=>l.id===id):i};return [...LANES].sort((a,b)=>k(a.id)-k(b.id))};
-const visLanes=()=>ordLanes().filter(l=>l.id==='mis'?st.ver!=='gen':['uy','ar'].includes(l.id)?st.ver!=='mis'&&(st.pais==='ambos'||l.id===st.pais):true);
+const misHay=()=>EV.some(e=>e.l==='mis');
+const visLanes=()=>ordLanes().filter(l=>l.id==='mis'?st.ver!=='gen'&&misHay():['uy','ar'].includes(l.id)?st.ver!=='mis'&&(st.pais==='ambos'||l.id===st.pais):true);
 
 /* ---------- Semáforo ---------- */
 function hoyStatus(){
@@ -1448,7 +1448,7 @@ function _oldVista(){const c=st.vista==='cal';
  $('tl').hidden=c;$('cal').hidden=!c;
  $('hint').textContent=c?'Mes a mes. Los domingos y feriados van en rojo suave. Tocá un día marcado para ver qué hacer.':'Deslizá la línea y tocá una fecha para ver qué hacer.';
  if(c)drawCal()}
-function all(){document.querySelectorAll('#paisSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.pais));document.querySelectorAll('#verSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(st.ver||'todo')));
+function all(){{const bm=document.querySelector('#verSeg [data-v=mis]');if(bm)bm.disabled=!misHay()}document.querySelectorAll('#paisSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.pais));document.querySelectorAll('#verSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(st.ver||'todo')));
  const T=f=>{try{f()}catch(err){console.error('El año del importador:',err)}};T(drawDet);T(drawHoy);const sl=$('tl').scrollLeft;T(drawTL);$('tl').scrollLeft=sl;T(drawVista);T(drawLlego);T(save);T(snap)}
 let booted=false;
 async function start(d){window.__dg.start++;if(booted){try{all()}catch(err){console.error(err)}return}booted=true;
