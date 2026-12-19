@@ -32,6 +32,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hoy);outli
 .fr2 em{font-style:normal;font-size:12px;background:var(--soft);color:var(--mute);border-radius:99px;padding:2px 9px}.fr2 em.pa{background:none;border:1px solid var(--line)}
 .fr2:last-child{border-bottom:0}#rbCnt{margin-right:auto;font-size:14px;color:var(--mute);align-self:center}
 .pls button.more{border-style:dashed;color:var(--mute)}.pls button.more.ok{border-style:solid;background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:600}@media(max-width:600px){.pls button{font-size:14px;min-height:42px}}
+
+.tl::-webkit-scrollbar{height:14px}.tl::-webkit-scrollbar-track{background:var(--soft);border-radius:0 0 15px 15px}.tl::-webkit-scrollbar-thumb{background:var(--mute);border-radius:8px;border:4px solid var(--soft)}
+@supports(-moz-appearance:none){.tl{scrollbar-width:auto;scrollbar-color:var(--mute) var(--soft)}}
 </style>
 <script>try{var __s=JSON.parse(localStorage.getItem('anio-importador-v1')||'null');if(__s&&__s.tema&&__s.tema!=='auto')document.documentElement.dataset.theme=__s.tema==='oscuro'?'dark':'light'}catch(e){}</script>
 </head>
@@ -125,9 +128,12 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 .sh p{margin:0;color:var(--mute);font-size:16px}
 .tl{border:1px solid var(--line);border-radius:16px;background:var(--bg);scroll-behavior:smooth}
 .tlw{position:relative}.tlw[hidden]{display:none}
-.sbr{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.sb{width:40px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;opacity:.35;pointer-events:none;transition:opacity .2s}
-.sb.on{opacity:1;pointer-events:auto}.sb:hover{background:var(--soft)}
-.sb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tlw{display:flex;gap:4px;align-items:stretch}.tlw .tl{flex:1;min-width:0}
+.sb{width:30px;align-self:stretch;border-radius:12px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;opacity:.3;pointer-events:none;transition:opacity .2s,background .15s;padding:0;cursor:pointer}
+.sb.on{opacity:1;pointer-events:auto}@media(hover:hover){.sb.on:hover{background:var(--soft)}}.sb:focus-visible{outline:2px solid var(--mis);outline-offset:-2px}
+.sb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.tlw{gap:2px}.tlw>.sb{width:24px;border-radius:10px}.tlw>.sb svg{width:16px;height:16px}}
+@media(hover:none) and (pointer:coarse){.tlw{gap:0}.tlw>.sb{display:none}}
 .tlin{position:relative}
 .months{display:flex;height:52px;border-bottom:1px solid var(--line);position:relative}.dys{display:block;position:absolute;left:0;top:29px;height:22px;pointer-events:none}.dys i{position:absolute;top:0;height:22px;line-height:22px;text-align:center;font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.dys i.fin{opacity:.55}.dys i.hoy{color:var(--hoy);font-weight:700;opacity:1}:root{--fer:light-dark(#c4514e,#ec9a97)}
 .dg .dom:not(.cl):not(.zn) .n,.dg .fer:not(.cl):not(.zn) .n{color:var(--fer)}.dg .fer .n{font-weight:600}
@@ -280,7 +286,7 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
   <div class="sh"><h2>Lo que viene, de un vistazo</h2>
    <div class="vw"><div class="seg" id="vistaSeg" style="max-width:100%"><button data-v="linea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M7 12h13M4 18h8"/></svg><span class="fu">Línea de tiempo</span><span class="sh2">Línea</span></button><div class="zm" id="zm" role="group" aria-label="Zoom de la línea de tiempo"><button id="zOut" aria-label="Alejar la línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="zIn" aria-label="Acercar la línea de tiempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button id="zH" class="zh" aria-label="Volver a la vista normal, en el día de hoy">Hoy</button></div><button data-v="anio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="17" y="4" width="4" height="5" rx="1"/><rect x="3" y="11" width="5" height="5" rx="1"/><rect x="10" y="11" width="5" height="5" rx="1"/><rect x="3" y="18" width="5" height="3" rx="1"/></svg><span class="fu">Mapa de calor</span><span class="sh2">Calor</span></button><button data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</button></div></div></div>
   <p class="hint" id="hint"></p>
-  <div class="tlw" id="tlw"><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div><div class="sbr"><button class="sb l" id="sbL" aria-label="Ver antes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="sb r" id="sbR" aria-label="Ver después"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="tlw" id="tlw"><button class="sb l" id="sbL" aria-label="Ver antes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="tl scroll" id="tl"><div class="tlin" id="tlin"></div></div><button class="sb r" id="sbR" aria-label="Ver después"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <div class="tlg" id="tlg"><strong>Referencias:</strong><span><b><i class="d1"></i></b>Un día</span><span><b><i class="d2"></i></b>Varios días</span><span><b><i class="d3"></i></b>Más claro: estimada</span><span><b><i class="d4"></i></b>Degradé: antes y después</span><span><b><i class="d5"></i></b>Punteado: feria</span><span><b><i class="d8"></i></b>Rayado: temporada</span><span><b><i class="d7"></i></b>Naranja: fecha elegida</span></div>
   <div class="seg yrs" id="yrSeg" hidden></div>
   <div id="anio" hidden></div>
