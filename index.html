@@ -83,7 +83,14 @@ header.band{background:var(--band);color:var(--bandink);padding-top:20px;padding
 @media(max-width:600px){.seg button{padding:0 10px;font-size:14px}#vistaSeg{width:100%}#vistaSeg button{flex:1 1 0!important;padding:0 4px;font-size:14px}#vistaSeg svg{width:16px;height:16px;margin-right:4px}#vistaSeg .fu{display:none}#vistaSeg .sh2{display:inline}}
 .ll .seg button{flex:1 1 0!important;min-width:0;padding:0 8px;font-size:clamp(13px,1.2vw,15px)}.menu .seg button:disabled{opacity:.4;cursor:default;pointer-events:none}.menu .seg{margin:0 6px 8px}.menu .seg button{flex:1 1 0!important;padding:0 6px;font-size:14px;min-height:36px}
 </style>
+<style>
+header.band{position:relative}
+#hdrFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hdrProbe{position:absolute;width:0;height:0;overflow:hidden}
+</style>
 <header class="band">
+ <canvas id="hdrFx" aria-hidden="true"></canvas>
+ <div id="hdrProbe" aria-hidden="true"><i data-c="--ink"></i><i data-c="--log"></i><i data-c="--cn"></i></div>
  <div class="wrap" style="position:relative">
   <div class="top">
    <div class="brand">El año del importador</div>
@@ -1473,6 +1480,85 @@ async function start(d){window.__dg.start++;if(booted){try{all()}catch(err){cons
  document.fonts?.ready?.then(()=>{const sl=$('tl').scrollLeft;drawTL();$('tl').scrollLeft=sl})}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+<script>
+/* Animación de fondo del encabezado: ruta del barco de China al Río de la Plata */
+(()=>{
+const hdr=document.querySelector('header.band'),cv=document.getElementById('hdrFx');if(!hdr||!cv)return;
+const ctx=cv.getContext('2d');
+const LB=atob("AAAAAAAAAAAAGA////g////////AAAAB//wAAAAAAAAAAP8gAAAAAAAAAAAAAAAAAAAAAAAMH7v//5////////8AAAAA/+AAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAAAAcYIgxP/Af///////+AAAAAPHAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAH/jGe///AP////////AAAAACAAAAAAAf4AAAAD/+AAAAAAAAAAAAAAAAAAAAAT/9fz/8AAAf//////AAAAAAAAAAAAH+AAAD////AAAB/vAAAAAAAAAAAAAAP44AAa/8AAAH/////+AAAAAAAAAAAAPAAAAf///+AAAAoDAAAAAAAAAAAAAAP/A8e+d/gAAD/////8AAAAAAAAAAAA4ACAP/////+H4AGAAAAAAAAAAAAAAA///4/8//4AAD/////wAAAAAAAAAAADwAHh3///////8AP+AAAAAwAABAAAAAPf/8O4///gAD/////wAAAAAAAAAAAHwAff////////8///gAAABAAA//wAACAP//B8f//8AB/////wAAAAAAD/gAAA4Afv/////////////8AAAAAB///+P//n//n+Dxf8AB3////gAAAAAB//6AAQA+fv///////////////n+4AP/////////8Hfz4f+AAf///8AAAAAAH///4MHf//v/////////////////+AD/////////////4Z/4A///4AAAAAAAP///+M////v//////////////////8E/////////////wD/8A///wAQIAAAAf///+v///////////////////////4/////////////7Af+YAf/6AA/8AAAA/9/+D///////////////////////BgPf////////////w//gAP/wAA/8AAAD/4//f//////////////////////+AMB////////////HIA/wAH/gAAHAAAAP/z/////////////////////////+AAH///////////8Aw2PAAD/AAAAAAAB//H//////////////////////////AAP///////////wAA/AgAB/AAAAAAAB/+H//////////////////////7v/AAAX//3////////wAA/4AAA+AAAAAACB//H//////////////////////A/8AAAA/7AH///////wAA/44AAAAAAAAAAB//g/////////////////////+DgAAAAAP8AA///////4AB//4AAAAAAAAAYA5+D///////////////////8AAHgAAAAADcAAP//////8AAf/+AAAAAAAAB8AA+m///////////////////wAAfgAAAAAOAAAH///////wAf/+AAAAAAAAA8AOeH///////////////////AAA/gAAAABwAAAD////////g///gAAAAAAADcAP4H//////////////////+AAB/AAAAAEAAAAAP///////z///4AAAAAAAP/APj////////////////////QAB/AAAAAQAAAABP///////x///8AAAAAAAPPA//////////////////////6AA8AAAAAAAAAAAn///////5///+AAAAAAAPPz//////////////////////+AA4AAAAAAAAAAAD///////////8AAAAAAAMfn//////////////////////7AAwAAAAAAAAAAAD///////////sAAAAAAAAff//////////////////////7ABAAAAAAAAAAAAB/////////+sPAAAAAAAAD///////////////////////7AAAAAAAAAAAAAAAf/////////wfgAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAf/////////gfgAAAAAAAP///////////////////////iAAAAAAAAAAAAAAAP/////////5AAAAAAAAAD//////v////////////////CAAAAAAAAAAAAAAAP/////////+AAAAAAAAAB/////Hf////////////////AAAAAAAAAAAAAAAAP////////+4AAAAAAAAAD//n/+GP///////////////8GAAAAAAAAAAAAAAAP////////wgAAAAAAAAH//zz/+AD///////////////4HwAAAAAAAAAAAAAAf////////gAAAAAAAAAH/4F4/8AB//////////////+APAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4E+f+Ph//////////////8AIAAAAAAAAAAAAAAAf///////+AAAAAAAAAAH/gMPfP///////////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/IMCOP///////////////dwAMAAAAAAAAAAAAAAAP///////4AAAAAAAAAAH/AACHn//////////////8B4AcAAAAAAAAAAAAAAAH///////4AAAAAAACAAH+AAYHH//////////////+44A4AAAAAAAAAAAAAAAD///////wAAAAAAAAAAA8f+AADv//////////////g8D4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAA7/+AAgE//////////////A8f4AAAAAAAAAAAAAAAB///////gAAAAAAAAAAB//+AAAA//////////////Ah/AAAAAAAAAAAAAAAAAP/////+AAAAAAAAAAAD//+AAAB//////////////gD4AAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAH///4OAB//////////////gDAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAAP///+P8z//////////////wCAAAAAAAAAAAAAAAAAADf////4AAAAAAAAAAAP/////////////////////wAAAAAAAAAAAAAAAAAAAD///3g4AAAAAAAAAAAP/////////P///////////wAAAAAAAAAAAAAAAAAAAAv//AAcAAAAAAAAAAg//////////n///////////wAAAAAAAAAAAAAAAAAAAB3/+AAcAAAAAAAAAAB///////9//j///////////gAAAAAAAAAAAAAAAAAAAAb/+AAMAAAAAAAAAAD///////8//w3//////////AAAAAAAAAAAAAAAAAAAAAJ/+AAEAAAAAAAAAAH///////+f/8b//////////AAAAAAAAAAAAAAAAAAAAAM/+AAAAAAAAAAAAAH///////+f/84Af///////+wAAAAAAAAAAAAAAAAAAAAGf+AAAAAAAAAAAAAP////////P//+AP///////4wAAAAAAAAAAAAAAAAAAAAAP8AA/AAAAAAAAAAf////////n///AH///////wgAAAAAAAAAAAAAAAAAAAAAP+A4DwAAAAAAAAAf////////n///AH//8P//cAAAAAAAAAAAAAABAAAAAAAAP+B4A8AAAAAAAAAf////////3//+AAf/4P/+IAAAAAAAAAAAAAAAgAAAAAAAH/B4ABwAAAAAAAAf////////x//8AA//wH/8YAAAAAAAAAAAAAAAAAAAAAAAD//wAj9AAAAAAAAP////////x//4AAf/gD/8QAQAAAAAAAAAAAAAAAAAAAAAA//wAAAAAAAAAAAP////////4//wAAf+AD/+AAwAAAAAAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAf////////4/+AAAf8AD//AAwAAAAAAAAAAAAAAAAAAAAAABP/AAAAAAAAAAAf////////8/8AAAP4AAf/gAwAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAf/////////fwAAAPwAAP/gA4AAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAf/////////+AAAAP4AAP/wAsAAAAAAAAAAAAAAAAAAAAAAAAPgAgAAAAAAAAf/////////4AAAAHwAIN/wACAAAAAAAAAAAAAAAAAAAAAAAADADYAAAAAAAAP/////////wYAAAHwAAMfgALAAAAAAAAAAAAAAAAAAAAAAAADgP/aAAAAAAAH//////////4AAADwAAMPABOAAAAAAAAAAAAAAAAAAAAAAAABzPf+AAAAAAAD//////////4AAADoAAMGAANAAAAAAAAAAAAAAAAAAAAAAAAA9///AAAAAAAB//////////wAAABIAAMAAEHgAAAAAAAAAAAAAAAAAAAAAAAAM///wAAAAAAB//////////wAAAAcAAGAAAPgAAAAAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAf/////////gAAAAMAADAAMDAAAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAP/h///////gAAAAAABjgAeAAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAACAB///////AAAAAAABzwA8AAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAAAAD/////+AAAAAAAAdwB8AAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAD/////8AAAAAAAAPwH8AAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAH/////4AAAAAAAAHQf+CQAAAAAAAAAAAAAAAAAAAAAAAAD////8AAAAAAAAAH/////wAAAAAAAAHwf8+IAAAAAAAAAAAAAAAAAAAAAAAAH/////gAAAAAAAAH/////gAAAAAAAAD4f8ITwAAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAH/////AAAAAAAAAD4P59BzAAAAAAAAAAAAAAAAAAAAAAAH//////AAAAAAAAD////+AAAAAAAAAB+P5wA74AAAAAAAAAAAAAAAAAAAAAAH//////4AAAAAAAD////8AAAAAAAAAA8Cx4+f/AAAAAAAAAAAAAAAAAAAAAAH//////+AAAAAAAB////8AAAAAAAAAAcAB4AH/wIAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMABIAA/xwAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAHkAAAI/8BAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///8AAAAAAAAAAB/AAAA/8AAAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///8AAAAAAAAAAAH+xgAvMAAAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///8AAAAAAAAAAAABiAAEHgCAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///+AAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAA//////+AAAAAAAAP///+AAAAAAAAAAAAAACwCAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///+AQAAAAAAAAAAAAB+GAAAAAAAAAAAAAAAAAAAAAAAf/////4AAAAAAAA////+AwAAAAAAAAAAAAD8HAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+BwAAAAAAAAAAAB38HgAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAA////+D4AAAAAAAAAAAD/+HwAAAgAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////8PwAAAAAAAAAAAH//HwAABAAAAAAAgAAAAAAAAAAAA/////4AAAAAAAB////wPwAAAAAAAAAAAP///wAAAAGAAAAAAAAAAAAAAAAAAf////4AAAAAAAA////gPgAAAAAAAAAAAP///4AAAAAAAAAAAAAAAAAAAAAAAf////wAAAAAAAAf///APgAAAAAAAAAAAf///8AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAP////+AAIAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf/////AAEAAAAAAAAAAAAAAAAAAAAf////AAAAAAAAAP///AfAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAP///AfAAAAAAAAAAB//////gAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAP//+AOAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA///+AAAAAAAAAAD//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA//AAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA/+AAAAAAAAAAAAAAf/gP//4AAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA/4AAAAAAAAAAAAAAf8AH//wAAAAAAAAAAAAAAAAAAAAAA///AAAAAAAAAAAAcAAAAAAAAAAAAAAAfAAF//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAABgAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAgAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAwAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYAAAA8AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAADwAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAeAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+const land=(lon,lat)=>{if(lat>=80||lat<-60)return 0;const r=Math.floor(80-lat);let c=Math.floor(lon+180);c=((c%360)+360)%360;const i=r*360+c;return (LB.charCodeAt(i>>3)>>(7-(i&7)))&1};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),osc=matchMedia('(prefers-color-scheme: dark)');
+let W=0,H=0,DPR=1,C={},isDark=false,visible=true,raf=0,start=performance.now(),view,route,mapLayer,mask;
+function readColors(){
+ hdr.querySelectorAll('#hdrProbe i').forEach(el=>{el.style.color='var('+el.dataset.c+')';const cs=getComputedStyle(el).color,m=cs.match(/[\d.]+/g)||[0,0,0],f=cs.startsWith('color(');C[el.dataset.c]=m.slice(0,3).map(v=>f?Math.round(v*255):+v)});
+ const k=C['--ink'];isDark=(k[0]*.3+k[1]*.59+k[2]*.11)>140;
+}
+const rgba=(k,a)=>`rgba(${C[k][0]},${C[k][1]},${C[k][2]},${a})`;
+function computeView(){
+ let lonA=-82,lonB=158,latT=62,latB=-47;const lon=lonB-lonA,lat=latT-latB,nat=lon/lat;
+ const hr=hdr.getBoundingClientRect(),wr=hdr.querySelector('.wrap').getBoundingClientRect().right-hr.left;
+ const mw=Math.min(W,H*nat),ox=Math.max(0,Math.min(W-mw,wr-mw)),k=(mw/H)/nat;
+ if(k<.75){const n=.75*lon/(mw/H),e=(n-lat)/2;latT+=e;latB-=e}
+ return{lonA,lonB,latT,latB,ox,mw};
+}
+const px=(lon,lat)=>[view.ox+(lon-view.lonA)/(view.lonB-view.lonA)*view.mw,(view.latT-lat)/(view.latT-view.latB)*H];
+const WP=[[121.8,31],[122.6,27],[119.5,22.5],[113,15],[108.5,7],[104.4,1.4],[99.5,3.8],[95.5,5.8],[88,1],[76,-6],[62,-16],[48,-27],[33,-35],[20,-37],[8,-36.5],[-8,-36],[-25,-36.5],[-42,-36.5],[-52,-35.8],[-55.6,-35]];
+function buildRoute(){
+ const P=WP.map(([a,b])=>px(a,b)),pts=[];
+ for(let i=0;i<P.length-1;i++){const p0=P[Math.max(i-1,0)],p1=P[i],p2=P[i+1],p3=P[Math.min(i+2,P.length-1)];
+  for(let s=0;s<20;s++){const t=s/20,t2=t*t,t3=t2*t;pts.push([0,1].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}
+ pts.push(P[P.length-1]);const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ return{pts,L,len:L[L.length-1]};
+}
+function at(d){const{pts,L}=route;d=Math.max(0,Math.min(d,route.len));let lo=0,hi=L.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(L[m]<d)lo=m;else hi=m}const f=(d-L[lo])/((L[hi]-L[lo])||1);return[pts[lo][0]+(pts[hi][0]-pts[lo][0])*f,pts[lo][1]+(pts[hi][1]-pts[lo][1])*f]}
+function buildMap(){
+ view=computeView();route=buildRoute();
+ mapLayer=document.createElement('canvas');mapLayer.width=W*DPR;mapLayer.height=H*DPR;
+ const g=mapLayer.getContext('2d');g.scale(DPR,DPR);
+ const s=W<600?8:9,r=W<600?1.05:1.2,base=isDark?.19:.16,fz=view.mw*.14;
+ for(let y=s/2;y<H;y+=s)for(let x=view.ox+s/2;x<W;x+=s){
+  const lon=view.lonA+(x-view.ox)/view.mw*(view.lonB-view.lonA),lat=view.latT-y/H*(view.latT-view.latB);
+  if(land(lon,lat)){const f=view.ox>0?Math.min(1,(x-view.ox)/fz):1;g.fillStyle=rgba('--ink',base*f);g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+ g.setLineDash([2,5]);g.lineCap='round';g.lineWidth=1.3;g.strokeStyle=rgba('--log',isDark?.4:.35);
+ g.beginPath();route.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+}
+function buildMask(){
+ mask=document.createElement('canvas');mask.width=W*DPR;mask.height=H*DPR;
+ const g=mask.getContext('2d');g.scale(DPR,DPR);const hr=hdr.getBoundingClientRect(),R=[];
+ hdr.querySelectorAll('.brand,.burger,.pill,.figs>div').forEach(el=>R.push(el.getBoundingClientRect()));
+ hdr.querySelectorAll('#stTitle,#stText').forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);R.push(...rg.getClientRects())});
+ g.filter='blur(9px)';g.fillStyle='#000';
+ R.forEach(r=>{if(!r.width)return;const p=10;g.beginPath();g.roundRect?g.roundRect(r.left-hr.left-p,r.top-hr.top-p/2,r.width+p*2,r.height+p,12):g.rect(r.left-hr.left-p,r.top-hr.top-p/2,r.width+p*2,r.height+p);g.fill()});
+}
+function ring(x,y,col,ph,max){if(ph<0||ph>1)return;ctx.beginPath();ctx.arc(x,y,3+ph*max,0,7);ctx.strokeStyle=rgba(col,(1-ph)*.6);ctx.lineWidth=1.4;ctx.stroke()}
+function port(x,y,col){ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fillStyle=rgba(col,.85);ctx.fill()}
+function frame(now){
+ raf=0;if(!W||!mapLayer)return;const t=(now-start)/1000,still=reduce.matches;
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+ ctx.drawImage(mapLayer,0,0,W,H);
+ const[cx,cy]=route.pts[0],[ux,uy]=route.pts[route.pts.length-1],TRAVEL=11,HOLD=2.2;
+ const u=still?.55*TRAVEL:t%(TRAVEL+HOLD),moving=u<TRAVEL,k=moving?u/TRAVEL:1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,d=e*route.len;
+ port(cx,cy,'--cn');port(ux,uy,'--ink');
+ if(!still){ring(cx,cy,'--cn',(t%2.8)/2.8,16);if(!moving)ring(ux,uy,'--log',(u-TRAVEL)/HOLD,22);if(moving&&u<1.4)ring(cx,cy,'--log',u/1.4,22)}
+ const tail=Math.min(route.len*.16,d);
+ if(moving&&tail>2){const N=28;ctx.lineCap='round';ctx.lineWidth=2.2;for(let i=0;i<N;i++){const a=at(d-tail+tail*i/N),b=at(d-tail+tail*(i+1)/N);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=rgba('--log',(i/N)*.9);ctx.stroke()}}
+ if(moving){const[x,y]=at(d);ctx.save();ctx.shadowColor=rgba('--log',.9);ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,3.6,0,7);ctx.fillStyle=rgba('--log',1);ctx.fill();ctx.restore();ctx.beginPath();ctx.arc(x,y,1.6,0,7);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fill()}
+ if(mask){ctx.globalCompositeOperation='destination-out';ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(mask,0,0);ctx.globalCompositeOperation='source-over'}
+ if(visible&&!document.hidden&&!still)raf=requestAnimationFrame(frame);
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+function resize(){const r=hdr.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);if(!W||!H)return;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;readColors();buildMap();buildMask();kick()}
+const recolor=()=>{if(!W)return;readColors();buildMap();kick()};
+let mt;const remask=()=>{clearTimeout(mt);mt=setTimeout(()=>{if(W){buildMask();kick()}},60)};
+new ResizeObserver(resize).observe(hdr);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(hdr);
+new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const hero=hdr.querySelector('.hero');if(hero)new MutationObserver(remask).observe(hero,{childList:true,characterData:true,subtree:true});
+osc.addEventListener?.('change',recolor);reduce.addEventListener?.('change',kick);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+document.fonts?.ready?.then(remask);
+})();
 </script>
 </body>
 </html>
