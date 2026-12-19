@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17",
+ "actualizado": "2026-12-18",
  "como_se_usa": "Acá van solo las fechas que se ANUNCIAN cada año (feriados oficiales de China, confirmaciones de la Cámara de Comercio, CACE, ANEP, etc.). Las que siguen una regla (Día de la Madre, Black Friday, Carnaval, Turismo...) las calcula la página sola. Si un id coincide con una fecha calculada (por ejemplo madUY-2028), lo de acá la reemplaza. est: true = fecha estimada (se muestra en cursiva).",
  "fechas": [
   {
@@ -371,6 +371,97 @@
    "est": true,
    "q": "Apuro por sacar mercadería antes del cierre de febrero de 2029.",
    "t": "Reservá espacio con tiempo."
+  },
+  {
+   "id": "cibUY1-2026",
+   "s": "2026-06-01",
+   "e": "2026-06-03",
+   "est": false,
+   "q": "Ciberlunes de junio 2026: del lunes 1 al miércoles 3 de junio, organizado por la Cámara de la Economía Digital del Uruguay (CEDU)."
+  },
+  {
+   "id": "cibUY2-2026",
+   "s": "2026-11-02",
+   "e": "2026-11-04",
+   "est": false,
+   "q": "Ciberlunes de noviembre 2026: del lunes 2 al miércoles 4 (CEDU)."
+  },
+  {
+   "id": "cibUY1-2025",
+   "s": "2025-06-02",
+   "e": "2025-06-04",
+   "est": false,
+   "q": "Ciberlunes de junio 2025: del lunes 2 al miércoles 4 de junio (CEDU)."
+  },
+  {
+   "id": "cibUY2-2025",
+   "s": "2025-11-03",
+   "e": "2025-11-05",
+   "est": false,
+   "q": "Ciberlunes de noviembre 2025: del lunes 3 al miércoles 5 (CEDU)."
+  },
+  {
+   "id": "hot-2025",
+   "s": "2025-05-12",
+   "e": "2025-05-14",
+   "est": false,
+   "q": "Hot Sale 2025: del lunes 12 al miércoles 14 de mayo, organizado por la Cámara Argentina de Comercio Electrónico."
+  },
+  {
+   "id": "cyb-2025",
+   "s": "2025-11-03",
+   "e": "2025-11-05",
+   "est": false,
+   "q": "CyberMonday 2025: del lunes 3 al miércoles 5 de noviembre (CACE)."
+  },
+  {
+   "id": "can1-2025",
+   "est": false,
+   "q": "Feria de Cantón de primavera 2025 (137.ª), del 15 de abril al 5 de mayo, en Guangzhou."
+  },
+  {
+   "id": "can2-2025",
+   "est": false,
+   "q": "Feria de Cantón de otoño 2025 (138.ª), del 15 de octubre al 4 de noviembre, en Guangzhou."
+  },
+  {
+   "id": "madUY-2025",
+   "s": "2025-05-18",
+   "e": "2025-05-18",
+   "est": false,
+   "q": "Día de la Madre 2025 en Uruguay: domingo 18 de mayo, una semana después de lo habitual porque el 11 había elecciones departamentales (Cámara de Comercio y Servicios)."
+  },
+  {
+   "id": "padUY-2025",
+   "est": false,
+   "q": "Día del Padre 2025 en Uruguay: domingo 13 de julio."
+  },
+  {
+   "id": "ninUY-2025",
+   "est": false,
+   "q": "Día de la Niñez 2025 en Uruguay: domingo 17 de agosto."
+  },
+  {
+   "id": "hijUY-2025",
+   "est": false,
+   "q": "Día de los Hijos 2025 en Uruguay: domingo 12 de octubre, confirmado por la Cámara de Comercio y Servicios."
+  },
+  {
+   "id": "clasUY-2025",
+   "e": "2025-03-05",
+   "est": false,
+   "q": "Clases 2025 en Uruguay: Inicial y Primaria arrancaron el miércoles 5 de marzo, después del Carnaval (ANEP)."
+  },
+  {
+   "id": "clasAR-2025",
+   "e": "2025-03-05",
+   "est": false,
+   "q": "Clases 2025 en Argentina: la Ciudad de Buenos Aires y varias provincias arrancaron el 24 de febrero; la provincia de Buenos Aires y otras siete, el 5 de marzo, después del Carnaval."
+  },
+  {
+   "id": "semanaAR-2025",
+   "est": false,
+   "q": "Semana de las Mascotas 2025 en Argentina: primera edición, del 1 al 7 de octubre, impulsada por la Cámara Argentina de Venta Especializada de Productos para Mascotas (CAVEPMA)."
   }
  ]
 }
